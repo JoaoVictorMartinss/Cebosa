@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para o Amor da Minha Vida 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #e8556d;
+    --blush: #fce4ec;
+    --cream: #fff8f9;
+    --dark: #2c1a1a;
+    --muted: #7a5c5c;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  #hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    bottom: -60px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-110vh) rotate(15deg) scale(1.1); opacity: 0; }
+  }
+
+  #hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+  }
+
+  .hero-ornament {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em { font-style: italic; color: var(--rose); }
+
+  .hero-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--rose);
+    margin: 0 auto 1.5rem;
+    opacity: 0.5;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.8;
+  }
+
+  #mensagem {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 2rem;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    line-height: 0;
+    color: var(--blush);
+    display: block;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  .message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    line-height: 1.9;
+    color: var(--dark);
+  }
+
+  .message-sign {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  #galeria {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 1.5rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  #galeria .section-label { text-align: center; margin-bottom: 2rem; }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .photo-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 16px 40px rgba(192, 57, 91, 0.15);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(44,26,26,0.65));
+    padding: 1.5rem 1rem 0.75rem;
+    color: #fff;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .photo-card:hover .photo-caption { opacity: 1; }
+
+  #timeline {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 2rem 2rem 5rem;
+  }
+
+  #timeline .section-label { text-align: center; margin-bottom: 2.5rem; }
+
+  .tl-item {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+
+  .tl-dot {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blush);
+    border: 1.5px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+
+  .tl-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-desc {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer .heart { color: var(--rose); animation: pulse 1.5s ease-in-out infinite; display: inline-block; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    #hero { min-height: 95svh; padding: 3rem 1.5rem 2.5rem; }
+    .hero-ornament { font-size: 2.4rem; margin-bottom: 1rem; }
+    .hero-tag { font-size: 0.68rem; letter-spacing: 0.18em; }
+    h1 { font-size: 2.1rem; margin-bottom: 1.2rem; }
+    .hero-sub { font-size: 0.95rem; }
+    #mensagem { padding: 2.5rem 1.25rem 2rem; }
+    .quote-mark { font-size: 4rem; }
+    .message-text { font-size: 1.05rem; line-height: 1.85; }
+    #galeria { padding: 2rem 1rem 3rem; }
+    .photo-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .photo-caption { opacity: 1; }
+    #timeline { padding: 1.5rem 1.25rem 3rem; }
+    .tl-desc { font-size: 0.95rem; }
+    .tl-dot { width: 32px; height: 32px; font-size: 0.85rem; }
+    footer { padding: 1.5rem 1rem; font-size: 0.75rem; }
+  }
+
+  @media (hover: none) { .photo-caption { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<section id="hero">
+  <div class="hero-ornament">🌹</div>
+  <p class="hero-tag">12 de Junho · Dia dos Namorados</p>
+  <h1>Para a minha <em>gatinha cebosa</em><br>da minha vida</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Cada dia ao seu lado é um presente que eu nunca vou parar de ser grato.</p>
+</section>
+
+<section id="mensagem">
+  <p class="section-label">Uma mensagem para você</p>
+  <span class="quote-mark" aria-hidden="true">"</span>
+  <p class="message-text fade-in">
+    Tudo começou com uma mensagem boba num story — "Nem a IA faz igual" —
+    e desde então você nunca mais saiu da minha cabeça.
+    Faz só um mês, mas já é tempo suficiente pra eu sair do trabalho às 18h,
+    dia sim dia não, só pra ficar cinco minutinhos do seu lado.
+    Cinco minutos que, de alguma forma, conseguem deixar qualquer dia melhor.
+  </p>
+
+</section>
+
+<section id="galeria">
+  <p class="section-label">GOSTOSA</p>
+  <div class="photo-grid">
+
+    <div class="photo-card fade-in">
+      <img src="img/foto1.jpeg" alt="Nossa primeira foto juntos">
+      <div class="photo-caption">GATINHA</div>
+    </div>
+
+    <div class="photo-card fade-in" style="transition-delay:0.1s">
+      <img src="img/foto2.jpeg" alt="Uma lembrança especial">
+      <div class="photo-caption">CEBOSA</div>
+    </div>
+
+    <div class="photo-card fade-in" style="transition-delay:0.2s">
+      <img src="img/foto3.jpeg" alt="Um momento inesquecível">
+      <div class="photo-caption">DELICIA</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="timeline">
+  <p class="section-label">Nossa história</p>
+
+  <div class="tl-item fade-in">
+    <div class="tl-dot">💬</div>
+    <div class="tl-content">
+      <p class="tl-date">11 de Maio de 2026 · 08h51</p>
+      <p class="tl-desc">"Nem a IA faz igual." — a mensagem mais boba e mais importante que já mandei.</p>
+    </div>
+  </div>
+
+  <div class="tl-item fade-in" style="transition-delay:0.15s">
+    <div class="tl-dot">🌅</div>
+    <div class="tl-content">
+      <p class="tl-date">Maio · Junho de 2026</p>
+      <p class="tl-desc">Um mês de 18h antecipadas, cinco minutos roubados e dias que ficaram muito melhores.</p>
+    </div>
+  </div>
+
+  <div class="tl-item fade-in" style="transition-delay:0.3s">
+    <div class="tl-dot">❤️</div>
+    <div class="tl-content">
+      <p class="tl-date">Hoje · 12 de Junho de 2026</p>
+      <p class="tl-desc">Eu te amo bbzin.</p>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  Feito com <span class="heart">❤️</span> especialmente para você
+</footer>
+
+<script>
+  const heartsEl = document.getElementById('hearts-bg');
+  const heartChars = ['❤️','🩷','🌹','💕','💗','💖'];
+
+  function spawnHeart() {
+    const h = document.createElement('span');
+    h.className = 'heart-float';
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    const dur = 7 + Math.random() * 8;
+    const delay = Math.random() * 4;
+    h.style.animationDuration = dur + 's';
+    h.style.animationDelay = delay + 's';
+    h.style.fontSize = (14 + Math.random() * 16) + 'px';
+    heartsEl.appendChild(h);
+    setTimeout(() => h.remove(), (dur + delay) * 1000);
+  }
+
+  for (let i = 0; i < 12; i++) spawnHeart();
+  setInterval(spawnHeart, 900);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
